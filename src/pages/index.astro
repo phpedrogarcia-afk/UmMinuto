@@ -1,15 +1,365 @@
 ---
-// Technical shell only. ART-001 owns the visual identity.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SymbolicClock from '../components/SymbolicClock.astro';
+import { editorialNatures, experiences, universes } from '../data/observatory';
 ---
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
-    <title>UM MINUTO — Fundacao tecnica</title>
-  </head>
-  <body>
-    <main><h1>UM MINUTO</h1><p>O futuro está acontecendo agora.</p><p>Fundação técnica em desenvolvimento. Nenhuma notícia publicada.</p></main>
-  </body>
-</html>
+
+<BaseLayout
+  title="UM MINUTO — Observatório do futuro da humanidade"
+  description="Um observatório brasileiro para acompanhar acontecimentos que podem transformar a civilização, separando fatos, projeções, hipóteses e ficção."
+>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="UM MINUTO, início">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>UM MINUTO</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#universos">Universos</a>
+      <a href="#experiencias">Experiências</a>
+      <a href="#metodo">Método</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <p class="kicker">Observatório brasileiro do futuro da humanidade</p>
+      <h1 id="titulo-principal">O futuro está<br />acontecendo <em>agora.</em></h1>
+      <p class="lead">
+        Acompanhamos acontecimentos que podem transformar a civilização e exploramos
+        suas consequências — sem confundir evidência com presságio.
+      </p>
+      <div class="hero-actions">
+        <a class="primary" href="#universos">Explorar os universos</a>
+        <a class="secondary" href="#metodo">Como separamos fato de especulação</a>
+      </div>
+      <p class="status"><span aria-hidden="true"></span> Fundação editorial em construção · Nenhuma notícia publicada ainda</p>
+    </section>
+
+    <section class="section clock-section" aria-label="Relógio simbólico de um minuto">
+      <SymbolicClock />
+    </section>
+
+    <section class="section" id="universos" aria-labelledby="universos-titulo">
+      <div class="section-heading">
+        <p class="kicker">Estrutura editorial</p>
+        <h2 id="universos-titulo">Sete maneiras de olhar<br />para o que vem depois.</h2>
+        <p>
+          Os universos organizam perguntas e temas. Eles não são manchetes:
+          nenhum conteúdo factual foi publicado nesta primeira experiência.
+        </p>
+      </div>
+      <div class="universe-grid">
+        {universes.map((universe) => (
+          <article class="universe-card">
+            <div class="card-meta">
+              <span>{universe.code}</span>
+              <span>{universe.category}</span>
+            </div>
+            <h3>{universe.name}</h3>
+            <p class="question">{universe.question}</p>
+            <p>{universe.scope}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section experiences" id="experiencias" aria-labelledby="experiencias-titulo">
+      <div class="section-heading compact">
+        <p class="kicker">Experiências</p>
+        <h2 id="experiencias-titulo">Ferramentas para não<br />perder o fio.</h2>
+      </div>
+      <div class="experience-list">
+        {experiences.map((experience, index) => (
+          <article>
+            <span class="experience-number">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{experience.name}</h3>
+              <p>{experience.description}</p>
+            </div>
+            <span class="experience-status">{experience.status}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section method" id="metodo" aria-labelledby="metodo-titulo">
+      <div class="method-intro">
+        <p class="kicker">Método editorial</p>
+        <h2 id="metodo-titulo">Assombro, sim.<br />Invenção disfarçada<br />de fato, não.</h2>
+        <p>
+          Cada conteúdo futuro deverá declarar sua natureza e registrar suas fontes.
+          Um rascunho validado pelo sistema continua sendo apenas um rascunho:
+          validação técnica não é verificação factual nem autorização de publicação.
+        </p>
+      </div>
+      <dl class="nature-list">
+        {editorialNatures.map((nature) => (
+          <div>
+            <dt>{nature.label}</dt>
+            <dd>{nature.meaning}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="closing" aria-labelledby="fechamento-titulo">
+      <p class="kicker">Próximo minuto</p>
+      <h2 id="fechamento-titulo">Antes de prever o fim,<br />aprendemos a ler os sinais.</h2>
+      <p>
+        A próxima etapa é definir como fontes reais entram, quem pode publicar
+        e como cada afirmação permanece rastreável.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>UM MINUTO</strong>
+    <p>Observatório em construção. O relógio é uma metáfora, não uma previsão.</p>
+  </footer>
+</BaseLayout>
+
+<style>
+  .site-header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1rem clamp(1rem, 4vw, 4rem);
+    border-bottom: 1px solid rgb(255 255 255 / .09);
+    background: rgb(5 5 5 / .88);
+    backdrop-filter: blur(18px);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    font-weight: 950;
+    letter-spacing: .16em;
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: .8rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 1.2rem rgb(229 9 20 / .9);
+  }
+  nav { display: flex; gap: clamp(1rem, 3vw, 2.5rem); }
+  nav a {
+    color: var(--muted);
+    font-size: .86rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  nav a:hover { color: var(--text); }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(5rem, 13vw, 11rem) clamp(1rem, 6vw, 6rem) clamp(4rem, 9vw, 8rem);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 82% 18%, rgb(229 9 20 / .24), transparent 28rem),
+      radial-gradient(circle at 12% 88%, rgb(110 2 8 / .28), transparent 32rem),
+      #050505;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .18;
+    background-image:
+      linear-gradient(rgb(255 255 255 / .08) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / .08) 1px, transparent 1px);
+    background-size: 4.5rem 4.5rem;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+  }
+  .hero > *:not(.hero-grid) { position: relative; }
+  .kicker {
+    margin: 0 0 1.25rem;
+    color: var(--red-bright);
+    font-size: .78rem;
+    font-weight: 950;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+  }
+  h1 {
+    max-width: 72rem;
+    margin: 0;
+    font-size: clamp(3.7rem, 11vw, 10.5rem);
+    line-height: .86;
+    letter-spacing: -.07em;
+    text-transform: uppercase;
+  }
+  h1 em { color: var(--red); font-style: normal; }
+  .lead {
+    max-width: 47rem;
+    margin: 2.5rem 0 0;
+    color: #d8d3ca;
+    font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+    line-height: 1.55;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+  .hero-actions a {
+    padding: 1rem 1.25rem;
+    font-weight: 900;
+    text-decoration: none;
+  }
+  .primary { background: var(--red); color: white; }
+  .primary:hover { background: var(--red-bright); }
+  .secondary { border: 1px solid #4a4a51; }
+  .secondary:hover { border-color: var(--text); }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin: 3rem 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  .status span {
+    width: .55rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--red-bright);
+    box-shadow: 0 0 .9rem rgb(229 9 20 / .9);
+  }
+
+  .section { padding: clamp(4rem, 9vw, 8rem) clamp(1rem, 6vw, 6rem); }
+  .clock-section { padding-top: clamp(2rem, 5vw, 4rem); }
+  .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr);
+    gap: 2rem 5rem;
+    align-items: end;
+    margin-bottom: 3rem;
+  }
+  .section-heading .kicker { grid-column: 1 / -1; margin-bottom: -1rem; }
+  .section-heading h2, .method h2, .closing h2 {
+    margin: 0;
+    font-size: clamp(2.6rem, 6.5vw, 6rem);
+    line-height: .95;
+    letter-spacing: -.055em;
+  }
+  .section-heading > p:last-child, .method-intro > p:last-child, .closing > p:last-child {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .section-heading.compact { display: block; }
+
+  .universe-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1px;
+    border: 1px solid var(--line);
+    background: var(--line);
+  }
+  .universe-card {
+    grid-column: span 4;
+    min-height: 22rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--panel);
+  }
+  .universe-card:nth-child(1), .universe-card:nth-child(2) { grid-column: span 6; }
+  .universe-card:last-child { grid-column: span 12; min-height: 17rem; }
+  .universe-card:hover { background: var(--panel-2); }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--red-bright);
+    font-size: .75rem;
+    font-weight: 900;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .universe-card h3 {
+    margin: 4rem 0 1rem;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+  .universe-card p { color: var(--muted); line-height: 1.65; }
+  .universe-card .question { color: var(--text); font-size: 1.08rem; font-weight: 750; }
+
+  .experiences { border-block: 1px solid var(--line); background: #080809; }
+  .experience-list { border-top: 1px solid var(--line); }
+  .experience-list article {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .experience-number { color: var(--red-bright); font-weight: 950; }
+  .experience-list h3 { margin: 0 0 .4rem; font-size: clamp(1.35rem, 3vw, 2.2rem); }
+  .experience-list p { max-width: 52rem; margin: 0; color: var(--muted); line-height: 1.6; }
+  .experience-status {
+    padding: .45rem .7rem;
+    border: 1px solid #45454d;
+    color: #d8d3ca;
+    font-size: .72rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .method {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(20rem, 1.05fr);
+    gap: clamp(3rem, 8vw, 8rem);
+  }
+  .nature-list { margin: 0; border-top: 1px solid var(--line); }
+  .nature-list div {
+    display: grid;
+    grid-template-columns: minmax(10rem, .8fr) 1.2fr;
+    gap: 2rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nature-list dt { font-weight: 900; }
+  .nature-list dd { margin: 0; color: var(--muted); line-height: 1.55; }
+
+  .closing {
+    padding: clamp(5rem, 11vw, 10rem) clamp(1rem, 6vw, 6rem);
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 50% 115%, rgb(229 9 20 / .34), transparent 38rem),
+      #050505;
+    text-align: center;
+  }
+  .closing > p:last-child { max-width: 42rem; margin: 2rem auto 0; }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    padding: 2rem clamp(1rem, 6vw, 6rem);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+  footer strong { color: var(--text); letter-spacing: .16em; }
+  footer p { margin: 0; }
+
+  @media (max-width: 900px) {
+    .section-heading, .method { grid-template-columns: 1fr; }
+    .universe-card, .universe-card:nth-child(1), .universe-card:nth-child(2) { grid-column: span 6; }
+    .universe-card:last-child { grid-column: span 12; }
+  }
+  @media (max-width: 640px) {
+    .site-header { align-items: flex-start; }
+    nav { flex-wrap: wrap; justify-content: flex-end; gap: .65rem 1rem; }
+    nav a { font-size: .72rem; }
+    .universe-card, .universe-card:nth-child(1), .universe-card:nth-child(2), .universe-card:last-child { grid-column: span 12; }
+    .experience-list article { grid-template-columns: 2.5rem 1fr; gap: 1rem; }
+    .experience-status { grid-column: 2; justify-self: start; }
+    .nature-list div { grid-template-columns: 1fr; gap: .4rem; }
+  }
+</style>

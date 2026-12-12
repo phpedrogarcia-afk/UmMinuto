@@ -1,0 +1,216 @@
+---
+const ticks = Array.from({ length: 60 }, (_, index) => index);
+---
+
+<section class="clock-card" aria-labelledby="relogio-titulo">
+  <div class="clock-copy">
+    <p class="eyebrow">Relógio simbólico</p>
+    <h2 id="relogio-titulo">Um minuto de cada vez.</h2>
+    <p>
+      O círculo marca os segundos restantes no minuto atual do seu relógio.
+      É uma metáfora sobre atenção e consequência — <strong>não prevê catástrofes</strong>
+      nem mede o risco do mundo.
+    </p>
+    <button class="pause" type="button" aria-pressed="false" data-clock-toggle>
+      Pausar movimento
+    </button>
+    <p class="motion-note" data-motion-note hidden>
+      Movimento reduzido detectado: o relógio permanece estático.
+    </p>
+  </div>
+
+  <div class="clock" aria-hidden="true">
+    <div class="ticks">
+      {ticks.map((tick) => (
+        <span
+          class:list={['tick', { major: tick % 5 === 0 }]}
+          style={`--angle: ${tick * 6}deg`}
+        />
+      ))}
+    </div>
+    <div class="hand" data-clock-hand></div>
+    <div class="hub"></div>
+    <div class="readout">
+      <strong data-clock-readout>60</strong>
+      <span>segundos neste minuto</span>
+    </div>
+  </div>
+  <p class="sr-only">
+    Relógio visual simbólico de sessenta segundos. Ele não faz previsões e não anuncia cada segundo para leitores de tela.
+  </p>
+</section>
+
+<script>
+  const hand = document.querySelector<HTMLElement>('[data-clock-hand]');
+  const readout = document.querySelector<HTMLElement>('[data-clock-readout]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-clock-toggle]');
+  const motionNote = document.querySelector<HTMLElement>('[data-motion-note]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer: number | undefined;
+  let paused = false;
+
+  function render() {
+    if (!hand || !readout) return;
+    const now = new Date();
+    const elapsed = now.getSeconds() + now.getMilliseconds() / 1000;
+    const remaining = Math.max(1, Math.ceil(60 - elapsed));
+    hand.style.transform = `translate(-50%, -100%) rotate(${elapsed * 6}deg)`;
+    readout.textContent = String(remaining).padStart(2, '0');
+  }
+
+  function stop() {
+    if (timer !== undefined) window.clearInterval(timer);
+    timer = undefined;
+  }
+
+  function start() {
+    stop();
+    if (paused || reducedMotion.matches) return;
+    render();
+    timer = window.setInterval(render, 250);
+  }
+
+  function syncMotionPreference() {
+    if (motionNote) motionNote.hidden = !reducedMotion.matches;
+    if (toggle) {
+      toggle.disabled = reducedMotion.matches;
+      toggle.textContent = reducedMotion.matches ? 'Movimento reduzido ativo' : paused ? 'Retomar movimento' : 'Pausar movimento';
+    }
+    start();
+  }
+
+  toggle?.addEventListener('click', () => {
+    paused = !paused;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+    start();
+  });
+
+  reducedMotion.addEventListener('change', syncMotionPreference);
+  syncMotionPreference();
+</script>
+
+<style>
+  .clock-card {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(280px, 1.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 78% 50%, rgb(229 9 20 / .16), transparent 34rem),
+      linear-gradient(135deg, #111113, #070707 62%);
+  }
+  .eyebrow {
+    margin: 0 0 1rem;
+    color: var(--red-bright);
+    font-size: .78rem;
+    font-weight: 900;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 5.5rem);
+    line-height: .92;
+    letter-spacing: -.055em;
+  }
+  .clock-copy > p:not(.eyebrow, .motion-note) {
+    max-width: 38rem;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+  .pause {
+    margin-top: 1rem;
+    padding: .8rem 1rem;
+    border: 1px solid #55555c;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pause:hover:not(:disabled) { border-color: var(--red-bright); }
+  .pause:disabled { cursor: not-allowed; opacity: .65; }
+  .motion-note { color: var(--muted); }
+
+  .clock {
+    position: relative;
+    width: min(100%, 34rem);
+    aspect-ratio: 1;
+    justify-self: center;
+    border: 1px solid #3a3a40;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, transparent 0 56%, rgb(229 9 20 / .08) 57%, transparent 58%),
+      radial-gradient(circle at center, #17171a, #050505 72%);
+    box-shadow: 0 0 0 1rem rgb(255 255 255 / .015), 0 2rem 7rem rgb(0 0 0 / .65), inset 0 0 5rem #000;
+  }
+  .ticks, .tick { position: absolute; inset: 0; }
+  .tick::before {
+    content: '';
+    position: absolute;
+    top: 4.5%;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 3.5%;
+    background: #777780;
+    transform-origin: center;
+  }
+  .tick { transform: rotate(var(--angle)); }
+  .tick.major::before { height: 6%; background: var(--text); }
+  .hand {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 38%;
+    background: linear-gradient(to top, var(--red-dark), var(--red-bright));
+    box-shadow: 0 0 1.4rem rgb(229 9 20 / .75);
+    transform: translate(-50%, -100%) rotate(0deg);
+    transform-origin: 50% 100%;
+  }
+  .hub {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    width: 1rem;
+    aspect-ratio: 1;
+    border: 3px solid var(--text);
+    border-radius: 50%;
+    background: var(--red);
+    transform: translate(-50%, -50%);
+  }
+  .readout {
+    position: absolute;
+    right: 0;
+    bottom: 19%;
+    left: 0;
+    display: grid;
+    justify-items: center;
+    gap: .15rem;
+    text-align: center;
+  }
+  .readout strong {
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .readout span {
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 820px) {
+    .clock-card { grid-template-columns: 1fr; }
+    .clock { width: min(100%, 28rem); }
+  }
+</style>
