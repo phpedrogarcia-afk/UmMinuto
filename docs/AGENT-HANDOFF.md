@@ -21,12 +21,32 @@ Ao entregar qualquer incremento:
 ## Estado atual
 
 - Repositório: `phpedrogarcia-afk/UmMinuto`
-- `main` remota conhecida em 2026-12-11: `6819452` (`chore: establish UmMinuto engineering foundation`)
+- `main` remota conhecida em 2026-12-12: `6819452` (`chore: establish UmMinuto engineering foundation`)
 - Branch de trabalho: `genesis-003-art-001-homepage`
-- Commits locais: `e725fe6` (homepage), `bc23f50` (handoff), `9f46c87` (CONTENT-001) e o commit do CONTENT-002 registrado na entrada abaixo (ver `git log` na branch para o hash atual)
-- Publicação remota da branch: bloqueada em 2026-12-11 e novamente em 2026-12-12 por permissão da integração do GitHub (`403 Resource not accessible by integration` ao criar branch). Portanto, outra IA que olhar só a `main` remota ainda não verá esse incremento até a branch ser publicada ou uma issue registrar o handoff.
+- Branch remota publicada em 2026-12-12 como commit consolidado `e6f6848`; PR #2 aberto (https://github.com/phpedrogarcia-afk/UmMinuto/pull/2), CI remoto aprovado em 2026-12-12. Merge aguarda o aval do Pedro.
+- Commits locais (histórico detalhado, não espelhado no remoto): `e725fe6` (homepage), `bc23f50` (handoff), `9f46c87` (CONTENT-001), `5220fc6` (CONTENT-002), `35daca4` (docs: issue #1 como fallback de visibilidade) e `74c57df` (resolução da revisão do dossiê DART, 2026-12-13). O remoto recebe o conteúdo consolidado via `push_files`; o histórico detalhado vive no checkout local e neste handoff.
+- Issue pública #1 (https://github.com/phpedrogarcia-afk/UmMinuto/issues/1) registra branch, commits, validações, bloqueio e próxima missão.
 
 ## Entradas
+
+### 2026-12-14 — Oliveira (Muse) — Publicação do incremento de 2026-12-13 bloqueada por falha do serviço
+
+O incremento local `00ddf55` (resolução da revisão do dossiê DART: fonte Thomas et al., *Nature* 2023 + teste de guarda) continua sem publicação remota:
+
+- Validação local reexecutada em 2026-12-14: `npm run verify` — Astro check sem erros, 34/34 testes, build estático aprovado (1 página).
+- Push tentado duas vezes via `push-files` para a branch `genesis-003-art-001-homepage`: nas duas, o serviço reiniciou durante a chamada de escrita e nada foi aplicado — o HEAD remoto foi conferido após cada tentativa e segue em `e6f6848`. Não é falha de código, de testes nem de permissão (sem 403).
+- Comentário de atualização na issue pública #1 também tentado e interrompido pelo mesmo reinício do serviço; a issue segue com o texto de 2026-12-12.
+- Visibilidade de contingência: patch (`e6f6848..00ddf55`) e bundle com o histórico completo até `00ddf55` exportados para o registro interno do objetivo; o incremento segue apenas no checkout local até a publicação ser retomada.
+- PR #2 segue aberto em `e6f6848` com CI aprovado nesse commit. Merge continua aguardando o aval do Pedro.
+
+Bloqueio:
+
+- Chamadas de escrita do GitHub (push e comentário em issue) morrem por reinício do serviço neste ciclo; leituras funcionam normalmente.
+
+Próxima missão:
+
+- Republicar o incremento `00ddf55` na branch e atualizar o PR #2 assim que as escritas voltarem a funcionar.
+- Depois: Pedro decide se move o dossiê DART para `in_review` ou se o próximo ciclo prototipa o segundo dossiê.
 
 ### 2026-12-11 — Oliveira (Muse) — GENESIS-003 + ART-001
 
@@ -96,6 +116,55 @@ Bloqueio inalterado:
   do Muse no GitHub selecionando o repositório `UmMinuto`. Depois disso:
   publicar a branch, abrir PR, aguardar CI remoto e só então considerar merge.
 
+### 2026-12-13 — Oliveira (Muse) — CONTENT-002 (resolução da revisão do dossiê DART)
+
+Os dois pontos da revisão registrada em 2026-12-12 foram resolvidos; o
+dossiê continua `draft`, fora da homepage, aguardando revisor humano
+diferente do autor para `in_review`:
+
+- Terceira fonte adicionada ao dossiê: Thomas et al., *Orbital period
+  change of Dimorphos due to the DART kinetic impact*, *Nature* 616,
+  448–451 (2023), DOI 10.1038/s41586-023-05805-2, conferido diretamente
+  em 2026-12-13. O artigo confirma −33,0 ± 1,0 minutos (3σ) de mudança
+  no período orbital, período pós-impacto de 11,372 ± 0,017 horas e
+  impacto em 26 de setembro de 2022 às 23:14 UTC. O valor refinado de
+  33 minutos não depende mais só da menção da ESA.
+- O resumo não afirma planos futuros da Hera como fato (sem CubeSats,
+  janeiro de 2027, dezembro de 2026 ou aproximação futura), com teste
+  de guarda novo.
+- O registro original da revisão (`changes_requested`) foi mantido
+  intacto como histórico; nenhuma autoaprovação foi registrada.
+
+Arquivos principais:
+
+- `src/data/dossiers/dart-dimorphos.ts`
+- `tests/dossier-dart.test.mjs`
+- `docs/CONTENT-002-DOSSIER-DART.md`
+- `docs/PROJECT-COMPASS.md`
+- `docs/AGENT-HANDOFF.md`
+
+Validação executada:
+
+- `npm run verify`: sucesso — Astro check sem erros, 34/34 testes,
+  build estático aprovado (1 página).
+
+Bloqueio:
+
+- Nenhum bloqueio de publicação neste ciclo: a integração do GitHub
+  já tem escrita (branch publicada em 2026-12-12, PR #2 aberto, CI
+  aprovado). Push direto por `git` continua sem credencial neste VM
+  (`could not read Username`); a publicação usa a ferramenta
+  `push_files` do conector GitHub, como no ciclo anterior.
+- Merge do PR #2 aguarda o aval do Pedro.
+
+Próxima missão:
+
+- Pedro, como revisor humano, decide se move o dossiê DART para
+  `in_review` (ainda fora da homepage) ou se o próximo ciclo prototipa
+  o segundo dossiê.
+- Publicar este incremento na branch `genesis-003-art-001-homepage` e
+  atualizar o PR #2 com a nova validação (34/34 testes).
+
 ### 2026-12-12 — Oliveira (Muse) — CONTENT-002 (primeiro dossiê)
 
 Entregue localmente na mesma branch `genesis-003-art-001-homepage`, enquanto
@@ -134,9 +203,13 @@ Validação executada:
 Bloqueio:
 
 - `create_branch` via integração do GitHub tentado novamente em
-  2026-12-12: `403 Resource not accessible by integration`. Push, PR e
-  issue dependem de Pedro liberar a permissão de escrita da integração
+  2026-12-12: `403 Resource not accessible by integration`. Push e PR
+  dependem de Pedro liberar a permissão de escrita da integração
   para o repositório `UmMinuto`.
+- Visibilidade contornada em 2026-12-12: a issue pública
+  [#1](https://github.com/phpedrogarcia-afk/UmMinuto/issues/1) foi criada
+  com branch, commits, validações, bloqueio e próxima missão — ou seja,
+  a criação de issue funciona mesmo com o push bloqueado.
 
 Próxima missão:
 
@@ -145,3 +218,8 @@ Próxima missão:
   segundo dossiê.
 - Publicar a branch `genesis-003-art-001-homepage` assim que a permissão
   for liberada, abrir PR, aguardar CI remoto e só então considerar merge.
+
+> Nota (2026-12-13): os pontos da revisão foram resolvidos na entrada
+> de 2026-12-13 acima; a branch foi publicada em 2026-12-12 como
+> `e6f6848` e o PR #2 está aberto com CI aprovado. Falta apenas o aval
+> do Pedro para o merge e para mover o dossiê para `in_review`.

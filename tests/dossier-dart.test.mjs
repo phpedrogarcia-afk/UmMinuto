@@ -16,10 +16,10 @@ test('dossier is a valid draft with no publication date', () => {
   assert.equal(dartDimorphosDossier.category, 'espaco');
 });
 
-test('dossier cites two distinct primary sources, both https', () => {
+test('dossier cites three distinct primary sources, all https', () => {
   const urls = dartDimorphosDossier.sources.map((s) => new URL(s.url).href);
-  assert.equal(urls.length, 2);
-  assert.equal(new Set(urls).size, 2);
+  assert.equal(urls.length, 3);
+  assert.equal(new Set(urls).size, 3);
   for (const { url, supports } of dartDimorphosDossier.sources) {
     const parsed = new URL(url);
     assert.equal(parsed.protocol, 'https:');
@@ -29,6 +29,7 @@ test('dossier cites two distinct primary sources, both https', () => {
   }
   assert.ok(urls.some((u) => u.startsWith('https://science.nasa.gov/')));
   assert.ok(urls.some((u) => u.startsWith('https://www.esa.int/')));
+  assert.ok(urls.some((u) => u.startsWith('https://www.nature.com/articles/s41586-023-05805-2')));
 });
 
 test('dossier records a review asking for changes, not an approval', () => {
@@ -39,6 +40,23 @@ test('dossier records a review asking for changes, not an approval', () => {
     editorialEntry.safeParse({ ...dartDimorphosDossier, status: 'published' }).success,
     false,
   );
+});
+
+test('the refined 33 minutes are backed by the peer-reviewed paper', () => {
+  const nature = dartDimorphosDossier.sources.find((s) =>
+    s.url.startsWith('https://www.nature.com/articles/s41586-023-05805-2'),
+  );
+  assert.ok(nature, 'Nature source must be present');
+  assert.ok(nature.supports.includes('−33,0 ± 1,0 minutos'));
+  assert.ok(nature.supports.includes('Thomas et al.'));
+  assert.ok(nature.supports.includes('10.1038/s41586-023-05805-2'));
+});
+
+test('summary asserts no Hera future plans as fact', () => {
+  const { summary } = dartDimorphosDossier;
+  for (const forbidden of ['CubeSat', 'janeiro de 2027', 'dezembro de 2026', 'aproximação']) {
+    assert.equal(summary.includes(forbidden), false, `summary must not mention ${forbidden}`);
+  }
 });
 
 test('summary does not repeat the NASA page date error', () => {

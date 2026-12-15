@@ -1,10 +1,16 @@
 // CONTENT-002: primeiro dossiê com fontes reais revisadas.
 // Rascunho fora da homepage pública: nada aqui é publicado nem exibido
 // em src/pages/index.astro. Cada afirmação do resumo é sustentada por
-// uma fonte primária (NASA ou ESA) no campo `supports` da fonte.
+// uma fonte primária (NASA, ESA ou o artigo revisado por pares da Nature)
+// no campo `supports` da fonte.
 // Atenção: a página da NASA traz "27 de setembro de 2022" para o impacto;
 // a data usada aqui é 26 de setembro de 2022 (UTC), confirmada pelo
-// comunicado da NASA de 11 de outubro de 2022 e pela ESA.
+// comunicado da NASA de 11 de outubro de 2022, pela ESA e pelo artigo
+// da Nature (Thomas et al., 2023).
+// Revisão de 2026-12-12 resolvida em 2026-12-13: os 33 minutos foram
+// confirmados no artigo revisado por pares e o resumo não afirma planos
+// futuros da Hera como fato. Falta apenas a aprovação de um revisor
+// humano diferente do autor para mover o dossiê para `in_review`.
 import { editorialEntry } from '../../editorial/workflow.ts';
 
 export const dartDimorphosDossier = editorialEntry.parse({
@@ -32,6 +38,13 @@ export const dartDimorphosDossier = editorialEntry.parse({
       supports:
         'Sustenta que o impacto ocorreu em 26 de setembro de 2022, que a órbita foi encurtada em 33 minutos (valor refinado), e que as primeiras imagens da Hera, divulgadas em 25 de novembro de 2026, mostram uma cratera do tamanho de um estádio na face atingida, Dimorphos girando de forma caótica e centenas de rochas orbitando o par.',
     },
+    {
+      title: 'Orbital period change of Dimorphos due to the DART kinetic impact - Nature',
+      url: 'https://www.nature.com/articles/s41586-023-05805-2',
+      accessedAt: '2026-12-13T12:35:00Z',
+      supports:
+        'Sustenta, como artigo revisado por pares (Thomas et al., Nature 616, 448–451, 2023; DOI 10.1038/s41586-023-05805-2), que o impacto ocorreu em 26 de setembro de 2022 às 23:14 UTC e que a mudança no período orbital foi de −33,0 ± 1,0 minutos (3σ), com período pós-impacto de 11,372 ± 0,017 horas. Confirma o valor refinado de 33 minutos sem depender só da menção da ESA.',
+    },
   ],
   reviews: [
     {
@@ -44,5 +57,5 @@ export const dartDimorphosDossier = editorialEntry.parse({
   ],
   corrections: [],
   createdAt: '2026-12-12T13:00:00Z',
-  updatedAt: '2026-12-12T13:00:00Z',
+  updatedAt: '2026-12-13T12:35:00Z',
 });
