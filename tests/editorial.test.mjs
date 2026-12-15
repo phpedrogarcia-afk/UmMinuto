@@ -12,3 +12,6 @@ test('rejects unsafe source protocols', () => assert.equal(editorialDraft.safePa
 test('rejects invalid timestamps', () => assert.equal(editorialDraft.safeParse({...sample,updatedAt:'yesterday'}).success,false));
 test('does not accept publication authority', () => assert.equal(editorialDraft.safeParse({...sample,status:'published'}).success,false));
 test('rejects unknown fields', () => assert.equal(editorialDraft.safeParse({...sample,admin:true}).success,false));
+test('rejects source URLs containing credentials', () => assert.equal(editorialDraft.safeParse({...sample,sources:[{...sample.sources[0],url:'https://user:secret@example.com/source'}]}).success,false));
+test('rejects duplicated source URLs', () => assert.equal(editorialDraft.safeParse({...sample,sources:[sample.sources[0],sample.sources[0]]}).success,false));
+test('rejects updates earlier than the observation', () => assert.equal(editorialDraft.safeParse({...sample,observedAt:'2026-12-03T12:00:00Z'}).success,false));
